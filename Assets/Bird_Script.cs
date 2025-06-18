@@ -9,6 +9,7 @@ public class Bird_Script : MonoBehaviour
     public InputAction jump;
     public LogicScript logic;
     public bool birdIsAlive = true;
+    public Camera cam;
 
     private void OnEnable()
     {
@@ -23,6 +24,7 @@ public class Bird_Script : MonoBehaviour
     void Start()
     {
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
+        cam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
     }
 
     // Update is called once per frame
@@ -32,10 +34,19 @@ public class Bird_Script : MonoBehaviour
         {
             myRigidBody.linearVelocityY = flapStrength;
         }
-
+        Vector3 birdPosition = cam.WorldToScreenPoint(transform.position);
+        if (birdPosition.y > Screen.height || birdPosition.y < 0)
+        {
+            killBird();
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
+    {
+        killBird();
+    }
+
+    private void killBird()
     {
         logic.gameOver();
         birdIsAlive = false;
