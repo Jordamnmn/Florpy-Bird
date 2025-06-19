@@ -11,6 +11,11 @@ public class Bird_Script : MonoBehaviour
     public bool birdIsAlive = true;
     public Camera cam;
 
+    [SerializeField]
+    float angleScaleUp;
+    [SerializeField]
+    float angleScaleDown;
+
     private void OnEnable()
     {
         jump.Enable();
@@ -30,15 +35,26 @@ public class Bird_Script : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (jump.IsPressed() && birdIsAlive)
+        if (birdIsAlive)
         {
-            myRigidBody.linearVelocityY = flapStrength;
+            if (jump.IsPressed())
+            {
+                myRigidBody.linearVelocityY = flapStrength;
+            }
+            calculateAngle();
         }
+
         Vector3 birdPosition = cam.WorldToScreenPoint(transform.position);
         if (birdPosition.y > Screen.height || birdPosition.y < 0)
         {
             killBird();
+            if (birdPosition.y < 0)
+            {
+                Destroy(gameObject);
+            }
         }
+
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -50,5 +66,29 @@ public class Bird_Script : MonoBehaviour
     {
         logic.gameOver();
         birdIsAlive = false;
+    }
+
+    private void calculateAngle()
+    {
+        float angle = transform.rotation.eulerAngles.z;
+        if (myRigidBody.linearVelocityY > 0)
+        {
+            angle += angleScaleUp;
+            Debug.Log(angle);
+            if (180 > angle && angle > 45)
+            {
+                angle = 45;
+            }
+        }
+        else if (myRigidBody.linearVelocityY < 0)
+        {
+            angle -= angleScaleDown;
+            Debug.Log(angle);
+            if (180 < angle && angle <= 315)
+            {
+                angle = 315;
+            }
+        }
+        transform.eulerAngles = new Vector3(0, 0, angle);
     }
 }
