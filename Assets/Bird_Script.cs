@@ -16,24 +16,20 @@ public class Bird_Script : MonoBehaviour
     [SerializeField]
     float angleScaleDown;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
         cam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
         jumpControls = new PlayerControl();
+        jumpControls.Enable();
+        // jumpControls.GameControls.Enable();
+        // jumpControls.MenuControls.Disable();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (birdIsAlive)
-        {
-            // if (jump.IsPressed())
-            // {
-            //     myRigidBody.linearVelocityY = flapStrength;
-            // }
-            calculateAngle();
-        }
+        if (birdIsAlive) calculateAngle();
 
         Vector3 birdPosition = cam.WorldToScreenPoint(transform.position);
         if (birdPosition.y > Screen.height || birdPosition.y < 0)
@@ -74,7 +70,7 @@ public class Bird_Script : MonoBehaviour
         else if (myRigidBody.linearVelocityY < 0)
         {
             angle -= angleScaleDown;
-            Debug.Log(angle);
+            // Debug.Log(angle);
             if (180 < angle && angle <= 315)
             {
                 angle = 315;
@@ -83,6 +79,10 @@ public class Bird_Script : MonoBehaviour
         transform.eulerAngles = new Vector3(0, 0, angle);
     }
 
+    public void disableControls()
+    {
+        jumpControls.Disable();
+    }
     private void OnBirdJump()
     {
         myRigidBody.linearVelocityY = flapStrength;

@@ -2,13 +2,22 @@
     "name": "PlayerControl",
     "maps": [
         {
-            "name": "Bird Controls",
+            "name": "Game Controls",
             "id": "d27f8d19-fca8-4b82-a153-f596ca08967c",
             "actions": [
                 {
                     "name": "Bird Jump",
                     "type": "Button",
                     "id": "b70240e0-6745-4810-9048-1679dff6479d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "9f1e60eb-4ba8-4da8-a871-c4b58432da81",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -35,6 +44,76 @@
                     "processors": "",
                     "groups": "",
                     "action": "Bird Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5a4dc26f-65d0-445c-9118-5707ce27c19b",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "65291dab-58f0-4725-8c72-e97eab6635c0",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Menu Controls",
+            "id": "e34678dc-c0dd-4fea-ad58-c1b7feb2fd43",
+            "actions": [
+                {
+                    "name": "Continue",
+                    "type": "Button",
+                    "id": "0af505fc-8320-423a-9ee9-f36e1675e180",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Close Game",
+                    "type": "Button",
+                    "id": "c7d72594-7b2c-423b-8837-4ab669e8aeb4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "7ac3d6f0-c89d-468b-8bcf-ed2749438bf8",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Continue",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9487ce07-d0b7-414f-b13e-e6a5edf8434d",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Close Game",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
