@@ -1095,8 +1095,8 @@ MonoBehaviour:
   logic: {fileID: 0}
   birdIsAlive: 1
   cam: {fileID: 0}
-  angleScaleUp: 4
-  angleScaleDown: 1.5
+  angleScaleUp: 16
+  angleScaleDown: 6
 --- !u!58 &1328641264
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1257,7 +1257,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: 
+  m_DefaultActionMap: Game Controls
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!1 &1435603345

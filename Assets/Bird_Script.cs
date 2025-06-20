@@ -11,10 +11,15 @@ public class Bird_Script : MonoBehaviour
     public bool birdIsAlive = true;
     public Camera cam;
 
+
+
     [SerializeField]
-    float angleScaleUp;
+    float rotationDecceleration;
+
     [SerializeField]
-    float angleScaleDown;
+    float jumpAcceleration;
+    private float currentRotation = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -57,25 +62,18 @@ public class Bird_Script : MonoBehaviour
 
     private void calculateAngle()
     {
-        float angle = transform.rotation.eulerAngles.z;
-        if (myRigidBody.linearVelocityY > 0)
+
+        currentRotation -= rotationDecceleration*Time.deltaTime;
+
+        float angle = transform.rotation.eulerAngles.z + currentRotation;
+
+        if (180 > angle && angle > 45)
         {
-            angle += angleScaleUp;
-            // Debug.Log(angle);
-            if (180 > angle && angle > 45)
-            {
-                angle = 45;
-            }
+            angle = 45;
+            // currentRotation = 0;
         }
-        else if (myRigidBody.linearVelocityY < 0)
-        {
-            angle -= angleScaleDown;
-            // Debug.Log(angle);
-            if (180 < angle && angle <= 315)
-            {
-                angle = 315;
-            }
-        }
+        else if (180 < angle && angle <= 315) angle = 315;
+        Debug.Log(currentRotation);
         transform.eulerAngles = new Vector3(0, 0, angle);
     }
 
@@ -86,5 +84,6 @@ public class Bird_Script : MonoBehaviour
     private void OnBirdJump()
     {
         myRigidBody.linearVelocityY = flapStrength;
+        currentRotation = jumpAcceleration;
     }
 }
