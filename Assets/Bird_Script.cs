@@ -25,14 +25,10 @@ public class Bird_Script : MonoBehaviour
     {
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
         cam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-        jumpControls = new PlayerControl();
-        jumpControls.Enable();
-        // jumpControls.GameControls.Enable();
-        // jumpControls.MenuControls.Disable();
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (birdIsAlive) calculateAngle();
 
@@ -73,15 +69,10 @@ public class Bird_Script : MonoBehaviour
             // currentRotation = 0;
         }
         else if (180 < angle && angle <= 315) angle = 315;
-        Debug.Log(currentRotation);
+        // Debug.Log(currentRotation);
         transform.eulerAngles = new Vector3(0, 0, angle);
     }
-
-    public void disableControls()
-    {
-        jumpControls.Disable();
-    }
-    private void OnBirdJump()
+    public void birdJump()
     {
         myRigidBody.linearVelocityY = flapStrength;
         currentRotation = jumpAcceleration;

@@ -11,15 +11,14 @@ public class LogicScript : MonoBehaviour
     public AudioSource metalPipe;
     public AudioSource pointSFX;
     public Bird_Script bird;
-    public PlayerControl menuControls;
+    private PlayerControllerScript playerController;
 
     private bool paused = false;
 
     void Awake()
     {
         bird = GameObject.FindGameObjectWithTag("Bird").GetComponent<Bird_Script>();
-        menuControls = new PlayerControl();
-        menuControls.MenuControls.Enable();
+        playerController = GameObject.FindGameObjectWithTag("Controller").GetComponent<PlayerControllerScript>();
     }
 
     [ContextMenu("Increase Score")]
@@ -42,10 +41,10 @@ public class LogicScript : MonoBehaviour
     {
         if (bird.birdIsAlive)
         {
+            Debug.Log("Died");
             metalPipe.Play();
             gameOverScreen.SetActive(true);
-            menuControls.MenuControls.Disable();
-            bird.disableControls();
+            playerController.setDiedControls();
         }
     }
 
@@ -55,15 +54,17 @@ public class LogicScript : MonoBehaviour
         else pause();
     }
 
-    private void pause()
+    public void pause()
     {
         Time.timeScale = 0;
         pauseScreen.SetActive(true);
+        paused = true;
     }
 
-    private void unPause()
+    public void unPause()
     {
         Time.timeScale = 1;
         pauseScreen.SetActive(false);
+        paused = false;
     }
 }

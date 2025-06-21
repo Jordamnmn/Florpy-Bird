@@ -2,7 +2,7 @@
     "name": "PlayerControl",
     "maps": [
         {
-            "name": "Game Controls",
+            "name": "Gameplay",
             "id": "d27f8d19-fca8-4b82-a153-f596ca08967c",
             "actions": [
                 {
@@ -72,7 +72,7 @@
             ]
         },
         {
-            "name": "Menu Controls",
+            "name": "Pause",
             "id": "e34678dc-c0dd-4fea-ad58-c1b7feb2fd43",
             "actions": [
                 {
@@ -87,7 +87,7 @@
                 {
                     "name": "Close Game",
                     "type": "Button",
-                    "id": "c7d72594-7b2c-423b-8837-4ab669e8aeb4",
+                    "id": "66d11c17-004b-483d-81ea-7edd1bd1daa0",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -108,7 +108,66 @@
                 },
                 {
                     "name": "",
-                    "id": "9487ce07-d0b7-414f-b13e-e6a5edf8434d",
+                    "id": "802bcc7f-504b-4d95-bb80-08c8da6c11a6",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Continue",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "443dacb9-563c-4392-8209-bec7915889ba",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Close Game",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Died",
+            "id": "1897294e-9de7-43af-8073-9d1c52691886",
+            "actions": [
+                {
+                    "name": "Retry",
+                    "type": "Button",
+                    "id": "6c841ea5-721d-41af-8850-d761de7aeed6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Close Game",
+                    "type": "Button",
+                    "id": "0468e61a-a53f-4164-bdcd-995d7110e91f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "5b277aff-e78f-442f-8064-d46b2d8bcb57",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Retry",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9f14b1d5-584c-48eb-8cda-e395817265e7",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",

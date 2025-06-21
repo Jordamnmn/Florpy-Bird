@@ -88,7 +88,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
     ""name"": ""PlayerControl"",
     ""maps"": [
         {
-            ""name"": ""Game Controls"",
+            ""name"": ""Gameplay"",
             ""id"": ""d27f8d19-fca8-4b82-a153-f596ca08967c"",
             ""actions"": [
                 {
@@ -158,7 +158,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
             ]
         },
         {
-            ""name"": ""Menu Controls"",
+            ""name"": ""Pause"",
             ""id"": ""e34678dc-c0dd-4fea-ad58-c1b7feb2fd43"",
             ""actions"": [
                 {
@@ -173,7 +173,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Close Game"",
                     ""type"": ""Button"",
-                    ""id"": ""c7d72594-7b2c-423b-8837-4ab669e8aeb4"",
+                    ""id"": ""66d11c17-004b-483d-81ea-7edd1bd1daa0"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -194,7 +194,66 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""9487ce07-d0b7-414f-b13e-e6a5edf8434d"",
+                    ""id"": ""802bcc7f-504b-4d95-bb80-08c8da6c11a6"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Continue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""443dacb9-563c-4392-8209-bec7915889ba"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Close Game"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Died"",
+            ""id"": ""1897294e-9de7-43af-8073-9d1c52691886"",
+            ""actions"": [
+                {
+                    ""name"": ""Retry"",
+                    ""type"": ""Button"",
+                    ""id"": ""6c841ea5-721d-41af-8850-d761de7aeed6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Close Game"",
+                    ""type"": ""Button"",
+                    ""id"": ""0468e61a-a53f-4164-bdcd-995d7110e91f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""5b277aff-e78f-442f-8064-d46b2d8bcb57"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Retry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9f14b1d5-584c-48eb-8cda-e395817265e7"",
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -208,20 +267,25 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
     ],
     ""controlSchemes"": []
 }");
-        // Game Controls
-        m_GameControls = asset.FindActionMap("Game Controls", throwIfNotFound: true);
-        m_GameControls_BirdJump = m_GameControls.FindAction("Bird Jump", throwIfNotFound: true);
-        m_GameControls_Pause = m_GameControls.FindAction("Pause", throwIfNotFound: true);
-        // Menu Controls
-        m_MenuControls = asset.FindActionMap("Menu Controls", throwIfNotFound: true);
-        m_MenuControls_Continue = m_MenuControls.FindAction("Continue", throwIfNotFound: true);
-        m_MenuControls_CloseGame = m_MenuControls.FindAction("Close Game", throwIfNotFound: true);
+        // Gameplay
+        m_Gameplay = asset.FindActionMap("Gameplay", throwIfNotFound: true);
+        m_Gameplay_BirdJump = m_Gameplay.FindAction("Bird Jump", throwIfNotFound: true);
+        m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
+        // Pause
+        m_Pause = asset.FindActionMap("Pause", throwIfNotFound: true);
+        m_Pause_Continue = m_Pause.FindAction("Continue", throwIfNotFound: true);
+        m_Pause_CloseGame = m_Pause.FindAction("Close Game", throwIfNotFound: true);
+        // Died
+        m_Died = asset.FindActionMap("Died", throwIfNotFound: true);
+        m_Died_Retry = m_Died.FindAction("Retry", throwIfNotFound: true);
+        m_Died_CloseGame = m_Died.FindAction("Close Game", throwIfNotFound: true);
     }
 
     ~@PlayerControl()
     {
-        UnityEngine.Debug.Assert(!m_GameControls.enabled, "This will cause a leak and performance issues, PlayerControl.GameControls.Disable() has not been called.");
-        UnityEngine.Debug.Assert(!m_MenuControls.enabled, "This will cause a leak and performance issues, PlayerControl.MenuControls.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, PlayerControl.Gameplay.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Pause.enabled, "This will cause a leak and performance issues, PlayerControl.Pause.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Died.enabled, "This will cause a leak and performance issues, PlayerControl.Died.Disable() has not been called.");
     }
 
     /// <summary>
@@ -294,34 +358,34 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         return asset.FindBinding(bindingMask, out action);
     }
 
-    // Game Controls
-    private readonly InputActionMap m_GameControls;
-    private List<IGameControlsActions> m_GameControlsActionsCallbackInterfaces = new List<IGameControlsActions>();
-    private readonly InputAction m_GameControls_BirdJump;
-    private readonly InputAction m_GameControls_Pause;
+    // Gameplay
+    private readonly InputActionMap m_Gameplay;
+    private List<IGameplayActions> m_GameplayActionsCallbackInterfaces = new List<IGameplayActions>();
+    private readonly InputAction m_Gameplay_BirdJump;
+    private readonly InputAction m_Gameplay_Pause;
     /// <summary>
-    /// Provides access to input actions defined in input action map "Game Controls".
+    /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
-    public struct GameControlsActions
+    public struct GameplayActions
     {
         private @PlayerControl m_Wrapper;
 
         /// <summary>
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
-        public GameControlsActions(@PlayerControl wrapper) { m_Wrapper = wrapper; }
+        public GameplayActions(@PlayerControl wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "GameControls/BirdJump".
+        /// Provides access to the underlying input action "Gameplay/BirdJump".
         /// </summary>
-        public InputAction @BirdJump => m_Wrapper.m_GameControls_BirdJump;
+        public InputAction @BirdJump => m_Wrapper.m_Gameplay_BirdJump;
         /// <summary>
-        /// Provides access to the underlying input action "GameControls/Pause".
+        /// Provides access to the underlying input action "Gameplay/Pause".
         /// </summary>
-        public InputAction @Pause => m_Wrapper.m_GameControls_Pause;
+        public InputAction @Pause => m_Wrapper.m_Gameplay_Pause;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
-        public InputActionMap Get() { return m_Wrapper.m_GameControls; }
+        public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
         public void Enable() { Get().Enable(); }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
@@ -329,9 +393,9 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
         public bool enabled => Get().enabled;
         /// <summary>
-        /// Implicitly converts an <see ref="GameControlsActions" /> to an <see ref="InputActionMap" /> instance.
+        /// Implicitly converts an <see ref="GameplayActions" /> to an <see ref="InputActionMap" /> instance.
         /// </summary>
-        public static implicit operator InputActionMap(GameControlsActions set) { return set.Get(); }
+        public static implicit operator InputActionMap(GameplayActions set) { return set.Get(); }
         /// <summary>
         /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
         /// </summary>
@@ -339,11 +403,11 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
         /// </remarks>
-        /// <seealso cref="GameControlsActions" />
-        public void AddCallbacks(IGameControlsActions instance)
+        /// <seealso cref="GameplayActions" />
+        public void AddCallbacks(IGameplayActions instance)
         {
-            if (instance == null || m_Wrapper.m_GameControlsActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_GameControlsActionsCallbackInterfaces.Add(instance);
+            if (instance == null || m_Wrapper.m_GameplayActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_GameplayActionsCallbackInterfaces.Add(instance);
             @BirdJump.started += instance.OnBirdJump;
             @BirdJump.performed += instance.OnBirdJump;
             @BirdJump.canceled += instance.OnBirdJump;
@@ -358,8 +422,8 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <remarks>
         /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
         /// </remarks>
-        /// <seealso cref="GameControlsActions" />
-        private void UnregisterCallbacks(IGameControlsActions instance)
+        /// <seealso cref="GameplayActions" />
+        private void UnregisterCallbacks(IGameplayActions instance)
         {
             @BirdJump.started -= instance.OnBirdJump;
             @BirdJump.performed -= instance.OnBirdJump;
@@ -370,12 +434,12 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         }
 
         /// <summary>
-        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="GameControlsActions.UnregisterCallbacks(IGameControlsActions)" />.
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="GameplayActions.UnregisterCallbacks(IGameplayActions)" />.
         /// </summary>
-        /// <seealso cref="GameControlsActions.UnregisterCallbacks(IGameControlsActions)" />
-        public void RemoveCallbacks(IGameControlsActions instance)
+        /// <seealso cref="GameplayActions.UnregisterCallbacks(IGameplayActions)" />
+        public void RemoveCallbacks(IGameplayActions instance)
         {
-            if (m_Wrapper.m_GameControlsActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_GameplayActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
@@ -385,50 +449,50 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
         /// </remarks>
-        /// <seealso cref="GameControlsActions.AddCallbacks(IGameControlsActions)" />
-        /// <seealso cref="GameControlsActions.RemoveCallbacks(IGameControlsActions)" />
-        /// <seealso cref="GameControlsActions.UnregisterCallbacks(IGameControlsActions)" />
-        public void SetCallbacks(IGameControlsActions instance)
+        /// <seealso cref="GameplayActions.AddCallbacks(IGameplayActions)" />
+        /// <seealso cref="GameplayActions.RemoveCallbacks(IGameplayActions)" />
+        /// <seealso cref="GameplayActions.UnregisterCallbacks(IGameplayActions)" />
+        public void SetCallbacks(IGameplayActions instance)
         {
-            foreach (var item in m_Wrapper.m_GameControlsActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_GameplayActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_GameControlsActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_GameplayActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
     /// <summary>
-    /// Provides a new <see cref="GameControlsActions" /> instance referencing this action map.
+    /// Provides a new <see cref="GameplayActions" /> instance referencing this action map.
     /// </summary>
-    public GameControlsActions @GameControls => new GameControlsActions(this);
+    public GameplayActions @Gameplay => new GameplayActions(this);
 
-    // Menu Controls
-    private readonly InputActionMap m_MenuControls;
-    private List<IMenuControlsActions> m_MenuControlsActionsCallbackInterfaces = new List<IMenuControlsActions>();
-    private readonly InputAction m_MenuControls_Continue;
-    private readonly InputAction m_MenuControls_CloseGame;
+    // Pause
+    private readonly InputActionMap m_Pause;
+    private List<IPauseActions> m_PauseActionsCallbackInterfaces = new List<IPauseActions>();
+    private readonly InputAction m_Pause_Continue;
+    private readonly InputAction m_Pause_CloseGame;
     /// <summary>
-    /// Provides access to input actions defined in input action map "Menu Controls".
+    /// Provides access to input actions defined in input action map "Pause".
     /// </summary>
-    public struct MenuControlsActions
+    public struct PauseActions
     {
         private @PlayerControl m_Wrapper;
 
         /// <summary>
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
-        public MenuControlsActions(@PlayerControl wrapper) { m_Wrapper = wrapper; }
+        public PauseActions(@PlayerControl wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "MenuControls/Continue".
+        /// Provides access to the underlying input action "Pause/Continue".
         /// </summary>
-        public InputAction @Continue => m_Wrapper.m_MenuControls_Continue;
+        public InputAction @Continue => m_Wrapper.m_Pause_Continue;
         /// <summary>
-        /// Provides access to the underlying input action "MenuControls/CloseGame".
+        /// Provides access to the underlying input action "Pause/CloseGame".
         /// </summary>
-        public InputAction @CloseGame => m_Wrapper.m_MenuControls_CloseGame;
+        public InputAction @CloseGame => m_Wrapper.m_Pause_CloseGame;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
-        public InputActionMap Get() { return m_Wrapper.m_MenuControls; }
+        public InputActionMap Get() { return m_Wrapper.m_Pause; }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
         public void Enable() { Get().Enable(); }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
@@ -436,9 +500,9 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
         public bool enabled => Get().enabled;
         /// <summary>
-        /// Implicitly converts an <see ref="MenuControlsActions" /> to an <see ref="InputActionMap" /> instance.
+        /// Implicitly converts an <see ref="PauseActions" /> to an <see ref="InputActionMap" /> instance.
         /// </summary>
-        public static implicit operator InputActionMap(MenuControlsActions set) { return set.Get(); }
+        public static implicit operator InputActionMap(PauseActions set) { return set.Get(); }
         /// <summary>
         /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
         /// </summary>
@@ -446,11 +510,11 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
         /// </remarks>
-        /// <seealso cref="MenuControlsActions" />
-        public void AddCallbacks(IMenuControlsActions instance)
+        /// <seealso cref="PauseActions" />
+        public void AddCallbacks(IPauseActions instance)
         {
-            if (instance == null || m_Wrapper.m_MenuControlsActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_MenuControlsActionsCallbackInterfaces.Add(instance);
+            if (instance == null || m_Wrapper.m_PauseActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_PauseActionsCallbackInterfaces.Add(instance);
             @Continue.started += instance.OnContinue;
             @Continue.performed += instance.OnContinue;
             @Continue.canceled += instance.OnContinue;
@@ -465,8 +529,8 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <remarks>
         /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
         /// </remarks>
-        /// <seealso cref="MenuControlsActions" />
-        private void UnregisterCallbacks(IMenuControlsActions instance)
+        /// <seealso cref="PauseActions" />
+        private void UnregisterCallbacks(IPauseActions instance)
         {
             @Continue.started -= instance.OnContinue;
             @Continue.performed -= instance.OnContinue;
@@ -477,12 +541,12 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         }
 
         /// <summary>
-        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="MenuControlsActions.UnregisterCallbacks(IMenuControlsActions)" />.
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="PauseActions.UnregisterCallbacks(IPauseActions)" />.
         /// </summary>
-        /// <seealso cref="MenuControlsActions.UnregisterCallbacks(IMenuControlsActions)" />
-        public void RemoveCallbacks(IMenuControlsActions instance)
+        /// <seealso cref="PauseActions.UnregisterCallbacks(IPauseActions)" />
+        public void RemoveCallbacks(IPauseActions instance)
         {
-            if (m_Wrapper.m_MenuControlsActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_PauseActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
@@ -492,27 +556,134 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
         /// </remarks>
-        /// <seealso cref="MenuControlsActions.AddCallbacks(IMenuControlsActions)" />
-        /// <seealso cref="MenuControlsActions.RemoveCallbacks(IMenuControlsActions)" />
-        /// <seealso cref="MenuControlsActions.UnregisterCallbacks(IMenuControlsActions)" />
-        public void SetCallbacks(IMenuControlsActions instance)
+        /// <seealso cref="PauseActions.AddCallbacks(IPauseActions)" />
+        /// <seealso cref="PauseActions.RemoveCallbacks(IPauseActions)" />
+        /// <seealso cref="PauseActions.UnregisterCallbacks(IPauseActions)" />
+        public void SetCallbacks(IPauseActions instance)
         {
-            foreach (var item in m_Wrapper.m_MenuControlsActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_PauseActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_MenuControlsActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_PauseActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
     /// <summary>
-    /// Provides a new <see cref="MenuControlsActions" /> instance referencing this action map.
+    /// Provides a new <see cref="PauseActions" /> instance referencing this action map.
     /// </summary>
-    public MenuControlsActions @MenuControls => new MenuControlsActions(this);
+    public PauseActions @Pause => new PauseActions(this);
+
+    // Died
+    private readonly InputActionMap m_Died;
+    private List<IDiedActions> m_DiedActionsCallbackInterfaces = new List<IDiedActions>();
+    private readonly InputAction m_Died_Retry;
+    private readonly InputAction m_Died_CloseGame;
     /// <summary>
-    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Game Controls" which allows adding and removing callbacks.
+    /// Provides access to input actions defined in input action map "Died".
     /// </summary>
-    /// <seealso cref="GameControlsActions.AddCallbacks(IGameControlsActions)" />
-    /// <seealso cref="GameControlsActions.RemoveCallbacks(IGameControlsActions)" />
-    public interface IGameControlsActions
+    public struct DiedActions
+    {
+        private @PlayerControl m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public DiedActions(@PlayerControl wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Died/Retry".
+        /// </summary>
+        public InputAction @Retry => m_Wrapper.m_Died_Retry;
+        /// <summary>
+        /// Provides access to the underlying input action "Died/CloseGame".
+        /// </summary>
+        public InputAction @CloseGame => m_Wrapper.m_Died_CloseGame;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Died; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="DiedActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(DiedActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="DiedActions" />
+        public void AddCallbacks(IDiedActions instance)
+        {
+            if (instance == null || m_Wrapper.m_DiedActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_DiedActionsCallbackInterfaces.Add(instance);
+            @Retry.started += instance.OnRetry;
+            @Retry.performed += instance.OnRetry;
+            @Retry.canceled += instance.OnRetry;
+            @CloseGame.started += instance.OnCloseGame;
+            @CloseGame.performed += instance.OnCloseGame;
+            @CloseGame.canceled += instance.OnCloseGame;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="DiedActions" />
+        private void UnregisterCallbacks(IDiedActions instance)
+        {
+            @Retry.started -= instance.OnRetry;
+            @Retry.performed -= instance.OnRetry;
+            @Retry.canceled -= instance.OnRetry;
+            @CloseGame.started -= instance.OnCloseGame;
+            @CloseGame.performed -= instance.OnCloseGame;
+            @CloseGame.canceled -= instance.OnCloseGame;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="DiedActions.UnregisterCallbacks(IDiedActions)" />.
+        /// </summary>
+        /// <seealso cref="DiedActions.UnregisterCallbacks(IDiedActions)" />
+        public void RemoveCallbacks(IDiedActions instance)
+        {
+            if (m_Wrapper.m_DiedActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="DiedActions.AddCallbacks(IDiedActions)" />
+        /// <seealso cref="DiedActions.RemoveCallbacks(IDiedActions)" />
+        /// <seealso cref="DiedActions.UnregisterCallbacks(IDiedActions)" />
+        public void SetCallbacks(IDiedActions instance)
+        {
+            foreach (var item in m_Wrapper.m_DiedActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_DiedActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="DiedActions" /> instance referencing this action map.
+    /// </summary>
+    public DiedActions @Died => new DiedActions(this);
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Gameplay" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="GameplayActions.AddCallbacks(IGameplayActions)" />
+    /// <seealso cref="GameplayActions.RemoveCallbacks(IGameplayActions)" />
+    public interface IGameplayActions
     {
         /// <summary>
         /// Method invoked when associated input action "Bird Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
@@ -530,11 +701,11 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         void OnPause(InputAction.CallbackContext context);
     }
     /// <summary>
-    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Menu Controls" which allows adding and removing callbacks.
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Pause" which allows adding and removing callbacks.
     /// </summary>
-    /// <seealso cref="MenuControlsActions.AddCallbacks(IMenuControlsActions)" />
-    /// <seealso cref="MenuControlsActions.RemoveCallbacks(IMenuControlsActions)" />
-    public interface IMenuControlsActions
+    /// <seealso cref="PauseActions.AddCallbacks(IPauseActions)" />
+    /// <seealso cref="PauseActions.RemoveCallbacks(IPauseActions)" />
+    public interface IPauseActions
     {
         /// <summary>
         /// Method invoked when associated input action "Continue" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
@@ -543,6 +714,28 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnContinue(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Close Game" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCloseGame(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Died" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="DiedActions.AddCallbacks(IDiedActions)" />
+    /// <seealso cref="DiedActions.RemoveCallbacks(IDiedActions)" />
+    public interface IDiedActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Retry" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRetry(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Close Game" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
