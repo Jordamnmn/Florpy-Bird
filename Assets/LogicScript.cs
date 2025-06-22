@@ -13,11 +13,13 @@ public class LogicScript : MonoBehaviour
     public Bird_Script bird;
     private PlayerControllerScript playerController;
 
+    private MusicScript music;
     private bool paused = false;
 
     void Awake()
     {
         bird = GameObject.FindGameObjectWithTag("Bird").GetComponent<Bird_Script>();
+        music = GameObject.FindGameObjectWithTag("Music").GetComponent<MusicScript>();
         playerController = GameObject.FindGameObjectWithTag("Controller").GetComponent<PlayerControllerScript>();
     }
 
@@ -43,6 +45,7 @@ public class LogicScript : MonoBehaviour
         {
             Debug.Log("Died");
             metalPipe.Play();
+            music.stopMusic();
             gameOverScreen.SetActive(true);
             playerController.setDiedControls();
         }
@@ -58,6 +61,7 @@ public class LogicScript : MonoBehaviour
     {
         Time.timeScale = 0;
         pauseScreen.SetActive(true);
+        music.pauseMusic();
         paused = true;
     }
 
@@ -65,6 +69,7 @@ public class LogicScript : MonoBehaviour
     {
         Time.timeScale = 1;
         pauseScreen.SetActive(false);
+        music.unpauseMusic();
         paused = false;
     }
 }
