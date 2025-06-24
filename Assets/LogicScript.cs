@@ -11,6 +11,7 @@ public class LogicScript : MonoBehaviour
     public AudioSource metalPipe;
     public AudioSource pointSFX;
     public Bird_Script bird;
+    public HighScoreScript highScore;
     private PlayerControllerScript playerController;
 
     private MusicScript music;
@@ -21,6 +22,7 @@ public class LogicScript : MonoBehaviour
         bird = GameObject.FindGameObjectWithTag("Bird").GetComponent<Bird_Script>();
         music = GameObject.FindGameObjectWithTag("Music").GetComponent<MusicScript>();
         playerController = GameObject.FindGameObjectWithTag("Controller").GetComponent<PlayerControllerScript>();
+        highScore = GameObject.FindGameObjectWithTag("Score").GetComponent<HighScoreScript>();
     }
 
     [ContextMenu("Increase Score")]
@@ -48,6 +50,7 @@ public class LogicScript : MonoBehaviour
             music.stopMusic();
             gameOverScreen.SetActive(true);
             playerController.setDiedControls();
+            highScore.updateHighScore(playerScore, "test");
         }
     }
 
@@ -72,4 +75,5 @@ public class LogicScript : MonoBehaviour
         music.unpauseMusic();
         paused = false;
     }
+
 }

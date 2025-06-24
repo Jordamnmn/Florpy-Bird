@@ -9,6 +9,7 @@ TagManager:
   - Cloud
   - Controller
   - Music
+  - Score
   layers:
   - Default
   - TransparentFX
