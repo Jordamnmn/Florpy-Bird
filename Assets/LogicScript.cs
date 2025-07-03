@@ -8,6 +8,7 @@ public class LogicScript : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public GameObject gameOverScreen;
     public GameObject pauseScreen;
+    public GameObject highScoreScreen;
     public AudioSource metalPipe;
     public AudioSource pointSFX;
     public Bird_Script bird;
@@ -40,7 +41,6 @@ public class LogicScript : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-
     public void gameOver()
     {
         if (bird.birdIsAlive)
@@ -48,10 +48,34 @@ public class LogicScript : MonoBehaviour
             Debug.Log("Died");
             metalPipe.Play();
             music.stopMusic();
-            gameOverScreen.SetActive(true);
-            playerController.setDiedControls();
-            highScore.updateHighScore(playerScore, "test");
+
+            if (playerScore >= highScore.getHighScore())
+            {
+                Debug.Log("updating High Score");
+                playerController.disableAllControls();
+                highScoreScreen.SetActive(true);
+            }
+            else
+            {
+                Debug.Log("Setting Game Over State");
+                setGameOverState();
+            }
+
         }
+    }
+
+    public void finishedHighScore(string name)
+    {
+        Debug.Log(name);
+        playerController.enableAllControls();
+        highScore.updateHighScore(playerScore, name);
+        highScoreScreen.SetActive(false);
+        setGameOverState();
+    }
+    public void setGameOverState()
+    {
+        gameOverScreen.SetActive(true);
+        playerController.setDiedControls();
     }
 
     public void switchPause()

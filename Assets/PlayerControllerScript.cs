@@ -68,5 +68,15 @@ public class PlayerControllerScript : MonoBehaviour
     {
         inputs.SwitchCurrentActionMap("Died");
     }
+
+    public void disableAllControls()
+    {
+        inputs.actions.Disable();
+    }
+
+    public void enableAllControls()
+    {
+        inputs.actions.Enable();
+    }
 }
 
